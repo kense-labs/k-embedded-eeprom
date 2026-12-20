@@ -1,6 +1,6 @@
 # k-embedded-eeprom
 
-K1144 · 非易失配置存储 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1144 · 非易失配置存储 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 非易失 EEPROM 配置存储，追踪单元擦写寿命上限并在写入相同值时跳过物理擦写以延长寿命。
 
@@ -11,7 +11,7 @@ K1144 · 非易失配置存储 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) ·
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import embedded_eeprom;`：
 
 ```sh
-k add kense-labs/k-embedded-eeprom --version "^0.1.0"
+k add kense-labs/k-embedded-eeprom --version "^0.1.1"
 k lock
 k audit
 ```
