@@ -12,5 +12,7 @@ fn main() {
     let worn = embedded_eeprom::store_value(e, 0, 44);
     assert(!worn.ok && worn.rc == 2);
     assert(embedded_eeprom::eeprom_diagnostic(worn.rc) == "EEPROM cell write endurance exhausted");
+    let e1 = embedded_eeprom::store_value(e, 99, 1);
+    assert(!e1.ok && e1.rc == 1);
     print("E2E OK");
 }
