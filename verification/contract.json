@@ -1,0 +1,8 @@
+{
+  "scope": "非易失 EEPROM 配置存储，追踪单元擦写寿命上限并在写入相同值时跳过物理擦写以延长寿命。",
+  "domain": "地址合法性、当前擦写计数与幂等写入共 36 组 EEPROM 写入校验。",
+  "mutant": [
+    "    if e.data[addr] == val {",
+    "    if false {"
+  ]
+}
