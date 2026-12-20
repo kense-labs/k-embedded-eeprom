@@ -1,7 +1,7 @@
 namespace embedded_eeprom;
 
 import std;
-import .internal.core;
+import .internal.embedded_eeprom_core;
 
 struct Eeprom {
     cap:        i64    = 4,
@@ -24,7 +24,7 @@ fn eeprom_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn store_value(e: Eeprom&, addr: i64, val: i64) -> StoreResult {
-    if !core::addr_ok(addr, e.cap) {
+    if !embedded_eeprom_core::addr_ok(addr, e.cap) {
         return StoreResult { ok: false, rc: 1, .. };
     }
     if e.data[addr] == val {

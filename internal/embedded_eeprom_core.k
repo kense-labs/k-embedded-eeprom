@@ -1,4 +1,4 @@
-namespace core;
+namespace embedded_eeprom_core;
 
 import std;
 
