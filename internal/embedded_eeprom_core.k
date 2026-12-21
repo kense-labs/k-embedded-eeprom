@@ -2,6 +2,6 @@ namespace embedded_eeprom_core;
 
 import std;
 
-fn addr_ok(addr: i64, cap: i64) -> bool {
+inline fn addr_ok(addr: i64, cap: i64) -> bool {
     return addr >= 0 && addr < cap;
 }

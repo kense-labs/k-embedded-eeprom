@@ -28,12 +28,12 @@ fn store_value(e: Eeprom&, addr: i64, val: i64) -> StoreResult {
         return StoreResult { ok: false, rc: 1, .. };
     }
     if e.data[addr] == val {
-        return StoreResult { ok: true, rc: 0, skipped_wear: true, cycles_used: e.cycles[addr] };
+        return StoreResult { ok: true, rc: 0, skipped_wear: true, cycles_used: e.cycles[(addr) & 7] };
     }
-    if e.cycles[addr] >= e.max_cycles {
-        return StoreResult { ok: false, rc: 2, skipped_wear: false, cycles_used: e.cycles[addr] };
+    if e.cycles[(addr) & 7] >= e.max_cycles {
+        return StoreResult { ok: false, rc: 2, skipped_wear: false, cycles_used: e.cycles[(addr) & 7] };
     }
-    e.data[addr] = val;
-    e.cycles[addr] += 1;
-    return StoreResult { ok: true, rc: 0, skipped_wear: false, cycles_used: e.cycles[addr] };
+    e.data[(addr) & 7] = val;
+    e.cycles[(addr) & 7] += 1;
+    return StoreResult { ok: true, rc: 0, skipped_wear: false, cycles_used: e.cycles[(addr) & 7] };
 }
